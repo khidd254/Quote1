@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Visit - {{ client.name }} - Voltmatic Energy Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-solar-panel text-3xl text-blue-600 mr-3"></i>
+                        <span class="text-2xl font-bold text-gray-900">Voltmatic Energy</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/clients/{{ client.id }}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Client
+                    </a>
+                    <a href="/logout" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-white">
+                <h1 class="text-3xl font-bold mb-2">Site Visit Assessment</h1>
+                <p class="text-white opacity-90">Client: {{ client.name }} | {{ client.phone }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-12">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            {% if error %}
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-triangle text-red-500 mr-3"></i>
+                    <p class="text-red-700 font-medium">{{ error }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/clients/{{ client.id }}/site-visits/new" class="space-y-8">
+                <!-- Property Information -->
+                <div class="border-b border-gray-200 pb-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">
+                        <i class="fas fa-home mr-2 text-blue-600"></i>Property Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Property Type *</label>
+                            <select name="property_type" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select property type</option>
+                                <option value="bungalow">Bungalow</option>
+                                <option value="mansion">Mansion</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="commercial">Commercial Building</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Number of Bedrooms *</label>
+                            <input type="number" name="bedrooms" min="1" max="20" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" placeholder="3">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">KPLC Availability *</label>
+                            <select name="kplc_available" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select KPLC status</option>
+                                <option value="yes">Available</option>
+                                <option value="no">Not Available</option>
+                                <option value="intermittent">Intermittent</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Roof Material *</label>
+                            <select name="roof_material" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select roof material</option>
+                                <option value="concrete">Concrete</option>
+                                <option value="iron_sheet">Iron Sheet</option>
+                                <option value="tiles">Tiles</option>
+                                <option value="asbestos">Asbestos</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Electrical Information -->
+                <div class="border-b border-gray-200 pb-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">
+                        <i class="fas fa-bolt mr-2 text-yellow-600"></i>Electrical Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Monthly Electricity Bill (KSh) *</label>
+                            <input type="number" name="monthly_bill" step="0.01" min="0" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" placeholder="5000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Backup Power *</label>
+                            <select name="backup_power" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select backup power</option>
+                                <option value="generator">Generator</option>
+                                <option value="ups">UPS</option>
+                                <option value="none">None</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Major Appliances</label>
+                            <textarea name="appliances" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" placeholder="List major appliances (refrigerator, TV, AC, etc.)"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Proposal -->
+                <div class="border-b border-gray-200 pb-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">
+                        <i class="fas fa-solar-panel mr-2 text-green-600"></i>System Proposal
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">System Size (kW) *</label>
+                            <input type="number" name="system_size" step="0.1" min="0.1" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" placeholder="5.0">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Battery Backup *</label>
+                            <select name="battery_backup" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select battery backup</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                                <option value="optional">Optional</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Installation Timeline *</label>
+                            <select name="installation_timeline" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select timeline</option>
+                                <option value="1-2_weeks">1-2 weeks</option>
+                                <option value="3-4_weeks">3-4 weeks</option>
+                                <option value="1-2_months">1-2 months</option>
+                                <option value="3-6_months">3-6 months</option>
+                                <option value="6_months+">6+ months</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Budget Range *</label>
+                            <select name="budget_range" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white">
+                                <option value="">Select budget range</option>
+                                <option value="100000-300000">KSh 100,000 - 300,000</option>
+                                <option value="300000-500000">KSh 300,000 - 500,000</option>
+                                <option value="500000-1000000">KSh 500,000 - 1,000,000</option>
+                                <option value="1000000+">KSh 1,000,000+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Quotation Amount (KSh) *</label>
+                            <input type="number" name="quotation_amount" step="0.01" min="0" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" placeholder="450000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">
+                        <i class="fas fa-sticky-note mr-2 text-purple-600"></i>Additional Notes
+                    </h2>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Site Visit Notes</label>
+                        <textarea name="notes" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" placeholder="Additional observations, client preferences, technical considerations, etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+                    <a href="/clients/{{ client.id }}" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </a>
+                    <button type="submit" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-save mr-2"></i>Save Site Visit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Add loading state to form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+            submitBtn.disabled = true;
+        });
+
+        // Remove auto-calculation - employees input values manually
+    </script>
+</body>
+</html>
